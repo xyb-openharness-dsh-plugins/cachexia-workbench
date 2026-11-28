@@ -1,0 +1,5 @@
+- insert:
+    - id: cachexia-main
+      name: "@xyb-community/cachexia-workbench"
+      config:
+        root: !!js dshHomePath('cachexia')

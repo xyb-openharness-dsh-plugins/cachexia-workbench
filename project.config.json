@@ -1,0 +1,17 @@
+{
+  "packageName": "@xyb-community/cachexia-workbench",
+  "title": "恶病质/营养不良患者工作台（小营宝 CachexPal）",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/cachexia-workbench",
+  "description": "跨病种并发症线 CX-012 恶病质/营养不良患者工作台：体重丢失率追踪、PG-SGA 自评、蛋白能量打卡与营养通路护理",
+  "slug": "cachexia-workbench",
+  "targetUsers": "肿瘤恶病质及慢性病营养不良患者与照护者",
+  "scenario": "追踪 6 个月体重丢失率、每日蛋白能量摄入、早饱厌食症状与营养支持耐受",
+  "completion": "复诊时能清晰呈现体重变化曲线、蛋白摄入缺口与营养通路情况",
+  "coreFlow": [
+    "看板查看体重丢失率与营养打卡进度",
+    "记录每日蛋白能量摄入与早饱症状",
+    "复诊前导出营养评估与体重趋势摘要"
+  ],
+  "layoutMode": "business-first",
+  "businessWidth": 0.65
+}
