@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { openStore, closeStore, seedDemoData, readBootstrap, createSubject, deleteSubject, addRecord, saveHospital } from '../lib/db.mjs'
+import { openStore, closeStore, seedDemoData, readBootstrap, readSubject, createSubject, deleteSubject, addRecord, saveHospital } from '../lib/db.mjs'
 
 test('SQLite 演示播种、建档、新增恶病质营养记录与删档闭环', () => {
   const db = openStore(':memory:')
@@ -40,6 +40,61 @@ test('SQLite 演示播种、建档、新增恶病质营养记录与删档闭环'
     assert.equal(r3.ok, true)
     const r4 = saveHospital(db, { profileKey: created.profileKey, name: '肿瘤防治中心', dept: '临床营养科 MDT 门诊' })
     assert.equal(r4.ok, true)
+
+    const r5 = addRecord(db, {
+      kind: 'emergency_hospitals',
+      profileKey: created.profileKey,
+      payload: {
+        hospitals: [
+          { id: 'eh-1', group: 'clin_nutr_ons', rank: 1, name: '示范中心医院（临床营养科 MDT）', dept: '临床营养科', doctor: '林志远 主任', phone: '010-86001101', distanceKm: 3.6, capabilityVerified: true, note: '高蛋白含 EPA 特医 ONS 与体成分门诊' },
+          { id: 'eh-2', group: 'endoscopy_peg_tube', rank: 1, name: '示范中心医院（消化内镜中心）', dept: '消化内镜科', doctor: '周建华 主任', phone: '010-86001135', distanceKm: 3.6, capabilityVerified: true, note: '24h PEG/NJ 置管与疏通' },
+        ],
+      },
+    })
+    assert.equal(r5.ok, true)
+    assert.equal(r5.count, 2)
+
+    const r6 = addRecord(db, {
+      kind: 'unified_score',
+      profileKey: created.profileKey,
+      payload: {
+        inputs: {
+          date: '2026-12-04',
+          ageYears: 68,
+          bodyWeightKg: 52.4,
+          weightLoss6mPct: 12.6,
+          recent2wLoss: '1',
+          bmi: 17.3,
+          intakeRatioCode: '2',
+          energyKcalKg: 15.0,
+          pgsgaSymptomPts: 7,
+          ecogPs: '2',
+          diseaseStress: '2',
+          sarcopeniaFlag: '1',
+          crpMgl: 26.5,
+          phosphateMmol: 0.72,
+          refractoryResponse: '0',
+        },
+        labsToSave: [
+          { metricKey: 'BODY_WEIGHT_KG', value: 52.4, date: '2026-12-04' },
+          { metricKey: 'WEIGHT_LOSS_6M_PCT', value: 12.6, date: '2026-12-04' },
+          { metricKey: 'PGSGA_SCORE', value: 20, date: '2026-12-04' },
+          { metricKey: 'SERUM_PHOSPHATE', value: 0.72, date: '2026-12-04' },
+          { metricKey: 'NON_EXISTENT_METRIC', value: 99, date: '2026-12-04' },
+        ],
+      },
+    })
+    assert.equal(r6.ok, true)
+    assert.equal(r6.savedLabs, 4)
+
+    const sub = readSubject(db, created.profileKey)
+    assert.equal(sub.emergencyHospitals.length, 2)
+    assert.equal(sub.emergencyHospitals[0].group, 'clin_nutr_ons')
+    assert.equal(sub.emergencyHospitals[0].capabilityVerified, true)
+    assert.equal(sub.scoreInputs.weightLoss6mPct, 12.6)
+    assert.equal(sub.scoreInputs.phosphateMmol, 0.72)
+    assert.ok(sub.labs.some((l) => l.metricKey === 'PGSGA_SCORE' && l.value === 20))
+    assert.ok(sub.labs.some((l) => l.metricKey === 'SERUM_PHOSPHATE' && l.value === 0.72))
 
     const del = deleteSubject(db, created.profileKey)
     assert.equal(del.ok, true)

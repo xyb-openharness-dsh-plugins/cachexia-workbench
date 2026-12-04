@@ -1,7 +1,7 @@
 {
   "name": "@xyb-community/cachexia-workbench",
-  "version": "0.1.0",
-  "description": "跨病种并发症线 CX-012 恶病质/营养不良患者工作台：体重丢失率追踪、PG-SGA 自评、蛋白能量打卡与营养通路护理",
+  "version": "0.2.0",
+  "description": "跨病种并发症线 CX-012 恶病质/营养不良患者工作台：急症五步闭环、4大营养救治路径、应急医院TOP1-3、PG-SGA/NRS-2002/Fearon统一评分与急诊接手卡",
   "private": true,
   "type": "module",
   "main": "./dsh/index.js",

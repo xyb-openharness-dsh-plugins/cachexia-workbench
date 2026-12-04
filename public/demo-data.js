@@ -753,11 +753,168 @@
     }
   ]
 
+  /* v0.2.0：应急医院分组、四大营养干预与恶病质救治路径、演示档案的应急医院与统一评分输入 */
+  var EMERGENCY_HOSPITAL_GROUPS = [
+    { key: 'clin_nutr_ons', label: '临床营养科 ONS/代谢门诊组' },
+    { key: 'endoscopy_peg_tube', label: '内镜/介入管饲 (NG/PEG) 置管组' },
+    { key: 'iv_tpn_er', label: '肠外营养 TPN 与急诊电解质组' },
+    { key: 'palliative_mdts', label: '姑息减症与代谢调控 MDT 组' }
+  ]
+
+  var CACHEXIA_INTERVENTION_PATHWAYS = [
+    {
+      key: 'ONS_ORAL_SUPPLEMENT',
+      title: 'ONS 口服营养补充',
+      subtitle: '胃肠道通畅患者的一线高能量高蛋白（含 EPA 鱼油/乳清蛋白）餐间慢饮路径',
+      badge: '一线首选 · 经口强化',
+      linkedGroup: 'clin_nutr_ons',
+      dims: {
+        indication: '胃肠道解剖与吸收基本通畅，经口常规膳食不足目标需求 75% 或 6 个月非自愿体重丢失 >5%（PG-SGA ≥4 分）',
+        safetyRule: '合并完全性肠梗阻、频繁喷射性呕吐或吞咽重度呛咳误吸时严禁强行经口灌喂，须先急诊排查通路',
+        refeedingRule: 'BMI <16 或 >10 天极低进食者起步前先核对血磷/血钾/血镁与维生素 B1，第 1–5 天按低热卡阶梯递增',
+        targetWindow: '每日餐间分次补充 400–600 kcal（含优质蛋白 20–36 g、EPA 1.5–2.2 g/d），使全天达 25–30 kcal/kg、蛋白 1.2–1.5 g/kg',
+        accessCare: '保持 35–40℃ 温热，每次 50–100 mL 餐间小口慢饮（20–30 分钟喝完），切勿空腹猛喝以免渗透性腹胀腹泻',
+        monitoringKey: '每周 2 次晨起空腹体重、每日蛋白能量打卡、前白蛋白 PA（2–3 天半衰期）、大便性状与脂肪泻核对'
+      },
+      reminders: [
+        'ONS 是餐间「加餐型医学营养」，请在两餐之间及睡前小口温热慢饮，不要顶替正餐主食肉蛋',
+        '胰腺/胃术后患者若大便浮油花或腹胀，复诊核对胰酶肠溶微粒是否随餐第一口整粒吞服'
+      ],
+      doctorQuestions: [
+        '以我目前的空腹体重和前白蛋白水平，每日 ONS 目标补充热量定在 400 还是 600 kcal 更合适？',
+        '当前适合整蛋白高能量配方、含 EPA 鱼油免疫营养配方，还是低脂短肽型口服配方？'
+      ]
+    },
+    {
+      key: 'ENTERAL_TUBE_NG_PEG',
+      title: '肠内管饲 (NG/PEG)',
+      subtitle: '吞咽梗阻/放化疗黏膜炎但远端肠道有功能时的鼻胃肠管（NG/NJ）或胃造瘘（PEG）路径',
+      badge: '通路护航 · 护肠黏膜',
+      linkedGroup: 'endoscopy_peg_tube',
+      dims: {
+        indication: '食管癌/头颈癌吞咽梗阻、重度放射性黏膜炎或神经性吞咽呛咳，经口 + ONS 连续 >1 周不足需求 50% 且远端肠道通畅',
+        safetyRule: '泵注全程及结束后 30–60 分钟床头必须抬高 30–45° 防反流吸入性肺炎；造口剧烈腹痛/板状腹/导管滑脱即刻急诊',
+        refeedingRule: '置管首周高危再喂养窗：启动前补足维生素 B1，首 3–5 天从 10–15 kcal/kg/d 慢速起步（30–40 mL/h），隔日复查血磷/钾/镁',
+        targetWindow: '预计管饲 <4 周常选鼻胃/鼻空肠管（NG/NJ）；预计 ≥4 周（如根治性同步放化疗）优先评估经皮内镜胃造瘘（PEG）达 1200–1600 kcal/d',
+        accessCare: '给药与泵注前后一律用 20–30 mL 温开水脉冲式冲管防堵；每日核对 PEG 外固定刻度与造口皮肤干燥度，严禁将缓释片研碎冲管',
+        monitoringKey: '胃残余量/腹胀腹泻耐受分级（0–3 级）、导管外露刻度（cm）、体温与造口渗液、体重与白蛋白/前白蛋白'
+      },
+      reminders: [
+        '堵管防线：营养液与口服药液前后务必用 30 mL 温开水脉冲冲管；一旦发现导管脱出请用无菌纱布覆盖造口立即返院重放',
+        '误吸红旗：管饲中突发剧烈呛咳、呼吸急促、发热或血氧下降，立即暂停营养泵并前往急诊排查误吸'
+      ],
+      doctorQuestions: [
+        '结合我接下来的放化疗周期（是否超过 4 周），目前选择鼻肠管（NJ）还是早期经皮内镜胃造瘘（PEG）更稳妥？',
+        '居家肠内营养泵的起始滴速（mL/h）、加温温度以及出现稀便腹胀时的调速边界是什么？'
+      ]
+    },
+    {
+      key: 'PARENTERAL_TPN',
+      title: '肠外营养 TPN',
+      subtitle: '恶性肠梗阻/重度吸收不良/短肠或肠道无法耐受时的补充性（SPN）与全肠外（TPN）静脉路径',
+      badge: '红线监护 · 静脉通路',
+      linkedGroup: 'iv_tpn_er',
+      dims: {
+        indication: '完全性或不完全性恶性肠梗阻、重度放射性肠炎、高流量肠瘘或肠内营养连续 >5–7 天无法达到 50% 能量目标的肠道衰竭状态',
+        safetyRule: '高渗全合一营养袋（三腔袋）须经中心静脉（PICC / 输液港 PORT / CVC）输注；突发寒战高热高度警惕导管相关血流感染（CRBSI）即刻急诊抽血培养',
+        refeedingRule: '静脉葡萄糖快速输注极易诱发致命性再喂养低磷血症（血磷 <0.81 mmol/L 致心律失常/呼吸肌无力）：首周必须每日/隔日严密监测磷、钾、镁与血糖',
+        targetWindow: '优先补充性肠外营养（SPN）填补肠内缺口；全肠外营养（TPN）按 20–25 kcal/kg/d 精细配比氨基酸、脂肪乳、葡萄糖与水脂溶性维生素/微量元素',
+        accessCare: '严格无菌维护中心静脉导管敷贴，输注脂肪乳前后规范冲封管；一旦肠道功能部分恢复，尽早由营养科评估阶梯回退至肠内营养',
+        monitoringKey: '血磷（<0.81 红线）、血钾、血镁、指尖血糖、甘油三酯（防高脂血症）、肝胆酶谱（防 PNALD 淤胆）与出入量平衡'
+      },
+      reminders: [
+        '再喂养与感染双红旗：输注 TPN 期间若出现突发心慌乏力、四肢麻木抽搐（低磷/低钾）或寒战高热 ≥38.3℃（导管感染），请立即前往有急诊静脉营养能力的医院',
+        '保留肠道生机：只要医生评估无完全梗阻，哪怕每日抿几口温水或米汤也有助于保护肠黏膜屏障'
+      ],
+      doctorQuestions: [
+        '我目前的梗阻或腹泻程度是需要全肠外营养（TPN）禁食休息，还是联合小剂量短肽肠内营养 + 补充性肠外营养（SPN）？',
+        '输注静脉营养期间多久复查一次血磷、血钾、血镁、甘油三酯与肝功？现有的输液港/PICC 通路能否直接使用？'
+      ]
+    },
+    {
+      key: 'PALLIATIVE_METABOLIC',
+      title: '姑息减症与代谢调控',
+      subtitle: '多模式抗炎促食欲医嘱、消化酶替代、轻量抗阻保肌与难治期餐桌减压舒适照护路径',
+      badge: '多模式 MDT · 减症护肌',
+      linkedGroup: 'palliative_mdts',
+      dims: {
+        indication: '伴高 CRP 全身炎症驱动、显著癌性厌食早饱（FAACT ≤37）、胰腺外分泌不全脂肪泻，或处于高分解难治期需优先减轻进食痛苦的患者',
+        safetyRule: '促食欲药（如低剂量奥氮平、短期孕激素/糖皮质激素医嘱）各有嗜睡、血糖波动或血栓风险边界，严禁自行购药或更改医嘱剂量；难治期避免强迫灌食加重水肿腹水',
+        refeedingRule: '合并腹水/胸水或心肾功能不全时控制钠水负荷，区分「真实肌肉增长」与「液体潴留假性增重」，按医嘱温和纠治低钾低镁',
+        targetWindow: '恶病质期采取「营养支持 + 症状药物医嘱 + 每周 2–3 次轻量抗阻运动」三联窗口；难治期转向口腔湿润、止吐通便与减轻患者及家属「催饭内疚感」',
+        accessCare: '优先处理可逆进食阻碍（口腔溃疡止痛漱口、胃排空延迟促动力、便秘通便、抑郁失眠干预、油腻气味规避），冷食或室温清淡小份摆盘减轻恶心',
+        monitoringKey: '厌食早饱分级（0–3 级）、CRP 与白蛋白（mGPS 炎症轴）、优势手握力 HGS、小腿围、ECOG/KPS 体力分与餐桌心理压力'
+      },
+      reminders: [
+        '先除症状再谈吃饭：恶心、便秘、口腔痛、腹胀或胰酶不足没解决前，硬逼自己吃肥腻炖汤只会加重呕吐和自责，先把具体卡点记下来交给医生',
+        '难治期温柔原则：当病情处于高分解晚期时，强行大量输液或灌食反而容易加重水肿、胸腹水和呼吸负担，舒适无痛与家人陪伴本身就是重要治疗'
+      ],
+      doctorQuestions: [
+        '我的厌食早饱有没有可逆诱因（如胃排空慢、隐性便秘、口腔真菌或胰酶不足）可以先针对性缓解？',
+        '以我当前的体力和血磷稳定情况，康复科有哪些安全的坐姿弹力带或踝泵训练能帮我守住握力和小腿肌肉？'
+      ]
+    }
+  ]
+
+  profiles[0].emergencyHospitals = [
+    { id: 'eh-a-1', group: 'clin_nutr_ons', rank: 1, name: '示范中心医院（临床营养科 MDT）', dept: '临床营养科 / 胰腺肿瘤内科', doctor: '林志远 主任（肿瘤营养与PEI专病）', phone: '010-86001101', distanceKm: 3.6, capabilityVerified: true, note: '可开具肿瘤高蛋白含 EPA 特医 ONS、体成分与 L3-SMI 复评门诊' },
+    { id: 'eh-a-2', group: 'clin_nutr_ons', rank: 2, name: '市第一人民医院营养门诊', dept: '临床营养科', doctor: '张敏 副主任医师', phone: '010-86002108', distanceKm: 6.2, capabilityVerified: false, note: '肿瘤特医制剂品类与再喂养快速检验通道待核实' },
+    { id: 'eh-a-3', group: 'endoscopy_peg_tube', rank: 1, name: '示范中心医院（消化内镜与管饲中心）', dept: '消化内镜中心 / 营养护理门诊', doctor: '周建华 主任（PEG/NJ 置管）', phone: '010-86001135', distanceKm: 3.6, capabilityVerified: true, note: '具备 24h 内镜下鼻空肠管 NJ / PEG 胃造瘘置管与堵管疏通能力' },
+    { id: 'eh-a-4', group: 'endoscopy_peg_tube', rank: 2, name: '区中西医结合医院外科门诊', dept: '普外科', doctor: '王鹏 主治医师', phone: '010-86003210', distanceKm: 2.0, capabilityVerified: false, note: '距家最近，但内镜 PEG 置管能力待核实' },
+    { id: 'eh-a-5', group: 'iv_tpn_er', rank: 1, name: '示范中心医院（急诊抢救与静脉营养中心）', dept: '急诊内科 / 静脉营养配置中心（PIVAS）', doctor: '陈海波 主任（肠梗阻与再喂养急救）', phone: '010-86001199', distanceKm: 3.6, capabilityVerified: true, note: '24h 急诊血磷/钾/镁危急值纠正、PICC/PORT 维护与个体化 TPN 配置' },
+    { id: 'eh-a-6', group: 'iv_tpn_er', rank: 2, name: '市第一人民医院急诊科', dept: '急诊科', doctor: '刘洋 副主任', phone: '010-86002199', distanceKm: 6.2, capabilityVerified: false, note: '夜间个体化全合一 TPN 调配能力待核实' },
+    { id: 'eh-a-7', group: 'palliative_mdts', rank: 1, name: '示范中心医院（肿瘤姑息与代谢康复科）', dept: '肿瘤支持与姑息医学科 / 康复科', doctor: '许芳 主任（厌食恶病质多模式管理）', phone: '010-86001166', distanceKm: 3.6, capabilityVerified: true, note: '癌性厌食早饱症状调控、胰酶指导与抗阻运动处方联动' },
+    { id: 'eh-a-8', group: 'palliative_mdts', rank: 2, name: '社区安宁与营养支持中心', dept: '全科 / 居家护理站', doctor: '赵琳 护师长', phone: '010-86004120', distanceKm: 1.5, capabilityVerified: false, note: '恶病质专科用药评估能力待核实' }
+  ]
+  profiles[0].scoreInputs = {
+    date: '2026-11-20',
+    ageYears: 64,
+    bodyWeightKg: 59.6,
+    weightLoss6mPct: 5.4,
+    recent2wLoss: '0',
+    bmi: 19.7,
+    intakeRatioCode: '0',
+    energyKcalKg: 29.2,
+    pgsgaSymptomPts: 2,
+    ecogPs: '1',
+    diseaseStress: '1',
+    sarcopeniaFlag: '0',
+    crpMgl: 5.8,
+    phosphateMmol: 1.15,
+    refractoryResponse: '0'
+  }
+
+  profiles[1].emergencyHospitals = [
+    { id: 'eh-b-1', group: 'clin_nutr_ons', rank: 1, name: '示范肿瘤中心（放疗临床营养门诊）', dept: '临床营养科', doctor: '宋文静 主任', phone: '010-87005101', distanceKm: 4.5, capabilityVerified: true, note: '食管癌放化疗期 ONS 与经口过渡评估' },
+    { id: 'eh-b-2', group: 'endoscopy_peg_tube', rank: 1, name: '示范肿瘤中心（内镜 PEG 置管与造口门诊）', dept: '内镜科 / 静疗造口护理门诊', doctor: '郑国强 主任（PEG 维护绿色通道）', phone: '010-87005128', distanceKm: 4.5, capabilityVerified: true, note: '原置管医院（15Fr PEG 管），24h 处理堵管、脱管与造口感染' },
+    { id: 'eh-b-3', group: 'iv_tpn_er', rank: 1, name: '示范肿瘤中心（急诊与肠外营养组）', dept: '急诊综合科 / 营养科', doctor: '胡敏 副主任', phone: '010-87005199', distanceKm: 4.5, capabilityVerified: true, note: '24h 再喂养电解质抢救、吸入性肺炎急诊处置与 TPN 支持' },
+    { id: 'eh-b-4', group: 'palliative_mdts', rank: 1, name: '市肿瘤康复医院吞咽与姑息门诊', dept: '吞咽康复科 / 支持治疗科', doctor: '唐蕾 主任', phone: '010-87006150', distanceKm: 7.8, capabilityVerified: false, note: '吞咽训练与黏膜止痛支持，急诊绿色通道待核实' }
+  ]
+  profiles[1].scoreInputs = {
+    date: '2026-11-22',
+    ageYears: 58,
+    bodyWeightKg: 49.4,
+    weightLoss6mPct: 5.0,
+    recent2wLoss: '0',
+    bmi: 19.3,
+    intakeRatioCode: '0',
+    energyKcalKg: 29.8,
+    pgsgaSymptomPts: 1,
+    ecogPs: '1',
+    diseaseStress: '1',
+    sarcopeniaFlag: '0',
+    crpMgl: 4.2,
+    phosphateMmol: 1.18,
+    refractoryResponse: '0'
+  }
+
   global.DEMO_DATA = {
     TODAY: TODAY,
     METRIC_GROUPS: METRIC_GROUPS,
     METRIC_DEFS: METRIC_DEFS,
     TRIAL_SAMPLES: TRIAL_SAMPLES,
+    EMERGENCY_HOSPITAL_GROUPS: EMERGENCY_HOSPITAL_GROUPS,
+    CACHEXIA_INTERVENTION_PATHWAYS: CACHEXIA_INTERVENTION_PATHWAYS,
     profiles: profiles
   }
 })(typeof window !== 'undefined' ? window : globalThis)
